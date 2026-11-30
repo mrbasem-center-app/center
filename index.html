@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="السنتر">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACT0lEQVR4nO3bMS6EURSA0SHTU4s10rEGpUWobEvUCqVCMYXGJwqZ+/5xzgben5cvN3LnObu4u9nBd86nP4B1iYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDtJ+6uCPl9epo7dof311/ENNDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SGP/Dvn+9Dx19BZd3t8e/1CTgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCNPfb5vZF3Lsfx9vA4/Qk/MTlI4iCJgyQOkjhI4iCJgyQO0gaWYItvik6YyUESB0kcJHGQxEESB0kcJHGQxEESB2kD63NvSKeYHCRxkMRBEgdJHCRxkMRBEgdpA0uwxTdFJ8zkIImDJA6SOEjiIImDJA6SOEjiIImDtIH1uTekU0wOkjhI4iCJgyQOkjhI4iCJg7SBJdjim6ITZnKQxEESB0kcJHGQxEEai+OEX2n8uam7MjlIk3EYHr8xeEsmB2k4DsPjZ7P3Mz859FHGb2Y+jt0Ct7CgFe7k7OLuZvobvvgBdrdGFgdrxXHwbxNZJ4uDFeNgEUv8zcGaxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEESB0kcJHGQxEH6BIUiKjVVQ2MlAAAAAElFTkSuQmCC">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0f766e">
+<title>إدارة السنتر</title>
+<style>
+:root{--p:#0f766e;--pd:#0b5a54;--bg:#f3f6f6;--c:#fff;--t:#16302e;--m:#6b7f7d;--r:#dc2626;--g:#16a34a;--o:#d97706;--b:#e2e8e8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}body{-webkit-user-select:none;user-select:none;margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--t);font-size:16px;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:var(--p);color:#fff;padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 14px calc(16px + env(safe-area-inset-left));position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:18px;margin:0}
+main{padding:12px calc(12px + env(safe-area-inset-right)) 12px calc(12px + env(safe-area-inset-left));max-width:760px;margin:auto}
+nav{padding-bottom:env(safe-area-inset-bottom);position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--b);display:flex;z-index:6}
+nav button{flex:1;border:0;background:none;padding:8px 2px 6px;font-size:11px;color:var(--m);font-family:inherit}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--p);font-weight:bold}
+.card{background:var(--c);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px #0001}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--c);border-radius:14px;padding:12px;text-align:center;box-shadow:0 1px 3px #0001}
+.stat b{display:block;font-size:22px;color:var(--p)}
+.stat small{color:var(--m)}
+button{touch-action:manipulation}button.btn{min-height:40px;-webkit-appearance:none;background:var(--p);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;font-family:inherit}
+button.btn.sec{background:#e6efee;color:var(--pd)}
+button.btn.red{background:#fee2e2;color:var(--r)}
+button.btn.sm{padding:6px 10px;font-size:13px}
+button.btn.full{width:100%}
+input,select,textarea{-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text;min-height:44px;direction:rtl;text-align:right;width:100%;padding:11px;border:1px solid var(--b);border-radius:10px;font-size:16px;font-family:inherit;background:#fff;margin:4px 0 10px}
+label{font-size:13px;color:var(--m)}
+h2{font-size:17px;margin:6px 0 10px}
+.muted{color:var(--m);font-size:13px}
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;background:#e6efee;color:var(--pd)}
+.tag.r{background:#fee2e2;color:var(--r)}.tag.g{background:#dcfce7;color:var(--g)}.tag.o{background:#fef3c7;color:var(--o)}
+.modal{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.modal>div{padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;-webkit-overflow-scrolling:touch;background:#fff;border-radius:18px 18px 0 0;padding:16px;width:100%;max-width:760px;max-height:90vh;overflow:auto}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;border:2px solid var(--b);background:#fff;border-radius:10px;padding:9px 4px;font-family:inherit;font-size:14px}
+.seg button.p.on{background:#dcfce7;border-color:var(--g);color:var(--g);font-weight:bold}
+.seg button.a.on{background:#fee2e2;border-color:var(--r);color:var(--r);font-weight:bold}
+.seg button.l.on{background:#fef3c7;border-color:var(--o);color:var(--o);font-weight:bold}
+.bar{height:8px;background:#e6efee;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
+.empty{text-align:center;color:var(--m);padding:24px 0}
+a{color:var(--p)}
+</style>
+</head>
+<body>
+<header><h1 id="title">إدارة السنتر</h1><button class="btn sec sm" onclick="settings()">⚙️ الإعدادات</button></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="modal"></div>
+<script>
+'use strict';
+const KEY='center_app_v1';
+const TABS=[['home','🏠','الرئيسية'],['groups','👥','المجموعات'],['students','🎓','الطلاب'],['att','✅','الحضور'],['exams','📝','الامتحانات'],['fin','💰','المالية']];
+let db=load(),tab='home',ui={attG:'',attD:today(),finM:today().slice(0,7),exG:'',q:'',stG:''};
+function blank(){return{center:'السنتر',groups:[],students:[],att:{},exams:[],pays:[],exps:[]}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.groups)return Object.assign(blank(),d)}catch(e){}return blank()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('تعذر الحفظ: المساحة ممتلئة أو التخزين ممنوع')}}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function num(v){const n=parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));return isNaN(n)?0:n}
+function fmt(n){return (Math.round(n*100)/100).toLocaleString('ar-EG')}
+const G=id=>db.groups.find(g=>g.id===id),S=id=>db.students.find(s=>s.id===id);
+const gname=id=>G(id)?G(id).name:'—';
+function studentsOf(gid){return db.students.filter(s=>s.gid===gid)}
+function fee(s){return s.fee!=null&&s.fee!==''?num(s.fee):(G(s.gid)?num(G(s.gid).fee):0)}
+function paidIn(sid,m){return db.pays.filter(p=>p.sid===sid&&p.date.slice(0,7)===m).reduce((a,p)=>a+num(p.amount),0)}
+function wa(phone,text){let p=String(phone||'').replace(/\D/g,'');if(!p)return null;if(p.startsWith('00'))p=p.slice(2);else if(p.startsWith('0'))p='20'+p.slice(1);return 'https://wa.me/'+p+'?text='+encodeURIComponent(text)}
+function stStats(sid){
+  let p=0,a=0,l=0;
+  for(const k in db.att){const r=db.att[k][sid];if(r==='p')p++;else if(r==='a')a++;else if(r==='l')l++}
+  const tot=p+a+l;return{p,a,l,tot,rate:tot?Math.round((p+l)/tot*100):null};
+}
+function stAvg(sid){
+  const v=[];db.exams.forEach(e=>{if(e.scores&&e.scores[sid]!==undefined&&e.scores[sid]!==''&&num(e.max)>0)v.push(num(e.scores[sid])/num(e.max)*100)});
+  return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;
+}
+function go(t){tab=t;render();window.scrollTo(0,0)}
+function render(){
+  document.getElementById('title').textContent=db.center||'إدارة السنتر';
+  document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
+  document.getElementById('app').innerHTML=({home,groups,students,att,exams,fin})[tab]();
+}
+function modal(html){document.getElementById('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeM()"><div>${html}</div></div>`}
+function closeM(){document.getElementById('modal').innerHTML=''}
+function gopts(sel,all){return (all?`<option value="">${all}</option>`:'')+db.groups.map(g=>`<option value="${g.id}" ${g.id===sel?'selected':''}>${esc(g.name)}</option>`).join('')}
+function val(id){return document.getElementById(id).value.trim()}
+
+/* ---------- الرئيسية ---------- */
+function home(){
+  const m=today().slice(0,7);
+  const inc=db.pays.filter(p=>p.date.slice(0,7)===m).reduce((a,p)=>a+num(p.amount),0);
+  const exp=db.exps.filter(p=>p.date.slice(0,7)===m).reduce((a,p)=>a+num(p.amount),0);
+  const owing=db.students.filter(s=>fee(s)-paidIn(s.id,m)>0).length;
+  const t=db.att;let todayRec=0;for(const k in t)if(k.endsWith('|'+today()))todayRec++;
+  const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];const dn=days[new Date().getDay()];
+  const todays=db.groups.filter(g=>(g.days||'').includes(dn));
+  const weak=db.students.map(s=>({s,st:stStats(s.id)})).filter(x=>x.st.a>=3).sort((a,b)=>b.st.a-a.st.a).slice(0,5);
+  return `<div class="grid"><div class="stat"><b>${db.students.length}</b><small>طالب</small></div><div class="stat"><b>${db.groups.length}</b><small>مجموعة</small></div>
+  <div class="stat"><b>${fmt(inc)}</b><small>إيرادات الشهر</small></div><div class="stat"><b>${fmt(inc-exp)}</b><small>صافي الشهر</small></div></div>
+  <div class="card" style="margin-top:10px"><h2>حصص النهارده (${dn})</h2>${todays.length?todays.map(g=>`<div class="row" style="margin-bottom:8px"><div><b>${esc(g.name)}</b><div class="muted">${esc(g.time||'')} • ${studentsOf(g.id).length} طالب</div></div><button class="btn sm" onclick="ui.attG='${g.id}';ui.attD=today();go('att')">سجّل حضور</button></div>`).join(''):'<div class="muted">مفيش حصص مسجلة النهارده</div>'}</div>
+  <div class="card"><h2>عليهم فلوس الشهر ده</h2><div class="row"><span class="tag ${owing?'r':'g'}">${owing} طالب</span><button class="btn sec sm" onclick="go('fin')">افتح المالية</button></div></div>
+  ${weak.length?`<div class="card"><h2>⚠️ غيابهم كتير</h2>${weak.map(x=>`<div class="row" style="margin-bottom:6px"><span>${esc(x.s.name)}</span><span class="tag r">${x.st.a} غياب</span></div>`).join('')}</div>`:''}
+  ${!db.groups.length?`<div class="card"><h2>ابدأ من هنا</h2><p>1) أضف مجموعة  2) أضف الطلاب  3) سجّل الحضور  4) أضف امتحان وسجّل الدرجات  5) سجّل المدفوعات</p><button class="btn full" onclick="go('groups');groupForm()">أضف أول مجموعة</button></div>`:''}`;
+}
+
+/* ---------- المجموعات ---------- */
+function groups(){
+  return `<button class="btn full" onclick="groupForm()">+ مجموعة جديدة</button><div style="height:10px"></div>`+
+  (db.groups.length?db.groups.map(g=>`<div class="card" onclick="groupForm('${g.id}')"><div class="row"><b>${esc(g.name)}</b><span class="tag">${studentsOf(g.id).length} طالب</span></div><div class="muted">${esc(g.grade||'')} ${g.days?'• '+esc(g.days):''} ${g.time?'• '+esc(g.time):''}</div><div class="muted">الاشتراك الشهري: ${fmt(num(g.fee))} جنيه</div></div>`).join(''):'<div class="empty">مفيش مجموعات لسه</div>');
+}
+function groupForm(id){
+  const g=id?G(id):{name:'',grade:'',days:'',time:'',fee:''};
+  modal(`<h2>${id?'تعديل مجموعة':'مجموعة جديدة'}</h2>
+  <label>اسم المجموعة</label><input id="f1" value="${esc(g.name)}" placeholder="مثال: تانية إعدادي - سبت وثلاثاء">
+  <label>الصف</label><input id="f2" value="${esc(g.grade)}" placeholder="تانية إعدادي">
+  <label>الأيام (اكتب أسماء الأيام)</label><input id="f3" value="${esc(g.days)}" placeholder="السبت، الثلاثاء">
+  <label>الميعاد</label><input id="f4" value="${esc(g.time)}" placeholder="5 مساءً">
+  <label>الاشتراك الشهري (جنيه)</label><input id="f5" type="number" inputmode="decimal" value="${esc(g.fee)}">
+  <div class="row"><button class="btn" onclick="saveGroup('${id||''}')">حفظ</button>${id?`<button class="btn red" onclick="delGroup('${id}')">حذف</button>`:''}<button class="btn sec" onclick="closeM()">إلغاء</button></div>`);
+}
+function saveGroup(id){
+  const o={name:val('f1'),grade:val('f2'),days:val('f3'),time:val('f4'),fee:val('f5')};
+  if(!o.name)return alert('اكتب اسم المجموعة');
+  if(id)Object.assign(G(id),o);else db.groups.push(Object.assign({id:uid()},o));
+  save();closeM();render();
+}
+function delGroup(id){
+  const n=studentsOf(id).length;
+  if(!confirm(`حذف المجموعة؟ ${n?'فيها '+n+' طالب وهيتحذفوا هما وحضورهم ودرجاتهم ومدفوعاتهم.':''}`))return;
+  const sids=studentsOf(id).map(s=>s.id);
+  db.students=db.students.filter(s=>s.gid!==id);
+  for(const k of Object.keys(db.att))if(k.startsWith(id+'|'))delete db.att[k];
+  db.exams=db.exams.filter(e=>e.gid!==id);
+  db.pays=db.pays.filter(p=>!sids.includes(p.sid));
+  db.groups=db.groups.filter(g=>g.id!==id);
+  save();closeM();render();
+}
+
+/* ---------- الطلاب ---------- */
+function students(){
+  let list=db.students.filter(s=>(!ui.stG||s.gid===ui.stG)&&(!ui.q||s.name.includes(ui.q)||(s.phone||'').includes(ui.q)));
+  list.sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  return `<button class="btn full" onclick="studentForm()">+ طالب جديد</button>
+  <div class="grid" style="margin-top:10px"><select onchange="ui.stG=this.value;render()">${gopts(ui.stG,'كل المجموعات')}</select>
+  <input placeholder="🔍 بحث بالاسم أو الرقم" value="${esc(ui.q)}" onchange="ui.q=this.value.trim();render()"></div>`+
+  (list.length?list.map(s=>{const st=stStats(s.id),av=stAvg(s.id);return `<div class="card" onclick="studentView('${s.id}')"><div class="row"><b>${esc(s.name)}</b><span class="tag">${esc(gname(s.gid))}</span></div>
+  <div class="muted">${st.rate!=null?'حضور '+st.rate+'%':'مفيش حضور'} • ${av!=null?'متوسط الدرجات '+av+'%':'مفيش درجات'}</div></div>`}).join(''):'<div class="empty">مفيش طلاب</div>');
+}
+function studentForm(id){
+  if(!db.groups.length){alert('أضف مجموعة الأول');go('groups');return}
+  const s=id?S(id):{name:'',phone:'',parent:'',gid:ui.stG||db.groups[0].id,fee:'',notes:''};
+  modal(`<h2>${id?'تعديل طالب':'طالب جديد'}</h2>
+  <label>اسم الطالب</label><input id="f1" value="${esc(s.name)}">
+  <label>المجموعة</label><select id="f2">${gopts(s.gid)}</select>
+  <label>رقم الطالب</label><input id="f3" type="tel" value="${esc(s.phone)}">
+  <label>رقم ولي الأمر (واتساب)</label><input id="f4" type="tel" value="${esc(s.parent)}">
+  <label>اشتراك خاص (سيبه فاضي لو زي المجموعة)</label><input id="f5" type="number" inputmode="decimal" value="${esc(s.fee)}">
+  <label>ملاحظات</label><textarea id="f6" rows="2">${esc(s.notes)}</textarea>
+  <div class="row"><button class="btn" onclick="saveStudent('${id||''}')">حفظ</button>${id?`<button class="btn red" onclick="delStudent('${id}')">حذف</button>`:''}<button class="btn sec" onclick="closeM()">إلغاء</button></div>`);
+}
+function saveStudent(id){
+  const o={name:val('f1'),gid:val('f2'),phone:val('f3'),parent:val('f4'),fee:val('f5')===''?null:val('f5'),notes:val('f6')};
+  if(!o.name)return alert('اكتب اسم الطالب');
+  if(id)Object.assign(S(id),o);else db.students.push(Object.assign({id:uid()},o));
+  save();closeM();render();
+}
+function delStudent(id){
+  if(!confirm('حذف الطالب وكل بياناته؟'))return;
+  db.students=db.students.filter(s=>s.id!==id);
+  for(const k in db.att)delete db.att[k][id];
+  db.exams.forEach(e=>{if(e.scores)delete e.scores[id]});
+  db.pays=db.pays.filter(p=>p.sid!==id);
+  save();closeM();render();
+}
+function studentView(id){
+  const s=S(id),st=stStats(id),av=stAvg(id),m=today().slice(0,7),due=fee(s)-paidIn(id,m);
+  const ex=db.exams.filter(e=>e.scores&&e.scores[id]!==undefined&&e.scores[id]!=='');
+  const rep=`تقرير الطالب ${s.name} (${db.center}):\nالحضور: ${st.p} حضور، ${st.a} غياب، ${st.l} تأخير${st.rate!=null?' ('+st.rate+'%)':''}\n`+(ex.length?'الامتحانات:\n'+ex.map(e=>`- ${e.name}: ${e.scores[id]}/${e.max}`).join('\n')+'\n':'')+(due>0?`المتبقي من اشتراك الشهر: ${due} جنيه`:'الاشتراك مسدد ✅');
+  const link=wa(s.parent||s.phone,rep);
+  modal(`<div class="row"><h2>${esc(s.name)}</h2><span class="tag">${esc(gname(s.gid))}</span></div>
+  <div class="muted">طالب: ${esc(s.phone||'—')} • ولي الأمر: ${esc(s.parent||'—')}</div>${s.notes?`<div class="muted">📌 ${esc(s.notes)}</div>`:''}
+  <div class="grid" style="margin:10px 0"><div class="stat"><b>${st.p}</b><small>حضور</small></div><div class="stat"><b style="color:var(--r)">${st.a}</b><small>غياب</small></div>
+  <div class="stat"><b>${st.rate!=null?st.rate+'%':'—'}</b><small>نسبة الحضور</small></div><div class="stat"><b>${av!=null?av+'%':'—'}</b><small>متوسط الدرجات</small></div></div>
+  <h2>الدرجات</h2>${ex.length?ex.map(e=>`<div class="row" style="margin-bottom:4px"><span>${esc(e.name)}</span><b>${esc(e.scores[id])}/${esc(e.max)}</b></div>`).join(''):'<div class="muted">لا يوجد</div>'}
+  <h2>مالي (${m})</h2><div class="row"><span>المطلوب ${fmt(fee(s))} • المدفوع ${fmt(paidIn(id,m))}</span><span class="tag ${due>0?'r':'g'}">${due>0?'باقي '+fmt(due):'مسدد'}</span></div>
+  <div style="height:12px"></div><div class="row">${link?`<a href="${link}" target="_blank"><button class="btn">📲 تقرير لولي الأمر</button></a>`:'<span class="muted">أضف رقم ولي الأمر لإرسال تقرير</span>'}<button class="btn sec" onclick="studentForm('${id}')">تعديل</button><button class="btn sec" onclick="closeM()">إغلاق</button></div>`);
+}
+
+/* ---------- الحضور ---------- */
+function att(){
+  if(!db.groups.length)return '<div class="empty">أضف مجموعة الأول</div>';
+  if(!ui.attG||!G(ui.attG))ui.attG=db.groups[0].id;
+  const key=ui.attG+'|'+ui.attD,rec=db.att[key]||{},list=studentsOf(ui.attG).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  const c={p:0,a:0,l:0};list.forEach(s=>{if(rec[s.id])c[rec[s.id]]++});
+  return `<div class="grid"><div><label>المجموعة</label><select onchange="ui.attG=this.value;render()">${gopts(ui.attG)}</select></div><div><label>التاريخ</label><input type="date" value="${ui.attD}" onchange="ui.attD=this.value||today();render()"></div></div>
+  <div class="row" style="margin-bottom:10px"><span class="tag g">حضور ${c.p}</span><span class="tag r">غياب ${c.a}</span><span class="tag o">تأخير ${c.l}</span><button class="btn sec sm" onclick="markAll('p')">الكل حاضر</button></div>`+
+  (list.length?list.map(s=>`<div class="card"><div class="row" style="margin-bottom:8px"><b>${esc(s.name)}</b>${rec[s.id]==='a'&&(s.parent||s.phone)?`<a href="${wa(s.parent||s.phone,`السلام عليكم، نفيدكم بأن ${s.name} تغيب عن حصة ${gname(s.gid)} يوم ${ui.attD}. ${db.center}`)}" target="_blank" class="tag r">📲 بلّغ ولي الأمر</a>`:''}</div>
+  <div class="seg">${[['p','حاضر'],['l','متأخر'],['a','غائب']].map(x=>`<button class="${x[0]} ${rec[s.id]===x[0]?'on':''}" onclick="mark('${s.id}','${x[0]}')">${x[1]}</button>`).join('')}</div></div>`).join(''):'<div class="empty">المجموعة دي مفيهاش طلاب</div>');
+}
+function mark(sid,v){const k=ui.attG+'|'+ui.attD;db.att[k]=db.att[k]||{};if(db.att[k][sid]===v)delete db.att[k][sid];else db.att[k][sid]=v;save();render()}
+function markAll(v){const k=ui.attG+'|'+ui.attD;db.att[k]=db.att[k]||{};studentsOf(ui.attG).forEach(s=>db.att[k][s.id]=v);save();render()}
+
+/* ---------- الامتحانات ---------- */
+function exams(){
+  if(!db.groups.length)return '<div class="empty">أضف مجموعة الأول</div>';
+  const list=db.exams.filter(e=>!ui.exG||e.gid===ui.exG).sort((a,b)=>b.date.localeCompare(a.date));
+  return `<button class="btn full" onclick="examForm()">+ امتحان / تقييم جديد</button><div style="height:10px"></div><select onchange="ui.exG=this.value;render()">${gopts(ui.exG,'كل المجموعات')}</select>`+
+  (list.length?list.map(e=>{const sc=Object.values(e.scores||{}).filter(v=>v!=='').map(num),avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10:null;
+  return `<div class="card" onclick="gradeForm('${e.id}')"><div class="row"><b>${esc(e.name)}</b><span class="tag">${esc(gname(e.gid))}</span></div><div class="muted">${esc(e.date)} • من ${esc(e.max)} • ${sc.length}/${studentsOf(e.gid).length} اتسجل ${avg!=null?'• المتوسط '+avg:''}</div></div>`}).join(''):'<div class="empty">مفيش امتحانات</div>');
+}
+function examForm(){
+  modal(`<h2>امتحان جديد</h2><label>الاسم</label><input id="f1" placeholder="امتحان شهر ديسمبر / واجب / كويز">
+  <label>المجموعة</label><select id="f2">${gopts(ui.exG||db.groups[0].id)}</select>
+  <label>التاريخ</label><input id="f3" type="date" value="${today()}"><label>الدرجة النهائية</label><input id="f4" type="number" inputmode="decimal" value="20">
+  <div class="row"><button class="btn" onclick="saveExam()">حفظ وإدخال الدرجات</button><button class="btn sec" onclick="closeM()">إلغاء</button></div>`);
+}
+function saveExam(){
+  const e={id:uid(),name:val('f1'),gid:val('f2'),date:val('f3')||today(),max:val('f4'),scores:{}};
+  if(!e.name||num(e.max)<=0)return alert('اكتب اسم الامتحان والدرجة النهائية');
+  db.exams.push(e);save();render();gradeForm(e.id);
+}
+function gradeForm(id){
+  const e=db.exams.find(x=>x.id===id),list=studentsOf(e.gid).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+  modal(`<h2>${esc(e.name)} <span class="muted">(من ${esc(e.max)})</span></h2>`+
+  (list.length?list.map(s=>`<div class="row"><span style="flex:1">${esc(s.name)}</span><input style="width:90px;text-align:center" type="number" inputmode="decimal" data-sid="${s.id}" value="${e.scores&&e.scores[s.id]!==undefined?esc(e.scores[s.id]):''}"></div>`).join(''):'<div class="empty">مفيش طلاب في المجموعة</div>')+
+  `<div class="row" style="margin-top:10px"><button class="btn" onclick="saveGrades('${id}')">حفظ الدرجات</button><button class="btn red" onclick="delExam('${id}')">حذف</button><button class="btn sec" onclick="closeM()">إغلاق</button></div>`);
+}
+function saveGrades(id){
+  const e=db.exams.find(x=>x.id===id);e.scores={};
+  let bad=false;
+  document.querySelectorAll('[data-sid]').forEach(i=>{const v=i.value.trim();if(v!==''){if(num(v)>num(e.max)||num(v)<0)bad=true;e.scores[i.dataset.sid]=v}});
+  if(bad&&!confirm('في درجة أكبر من الدرجة النهائية أو سالبة. تكمل الحفظ؟'))return;
+  save();closeM();render();
+}
+function delExam(id){if(!confirm('حذف الامتحان؟'))return;db.exams=db.exams.filter(e=>e.id!==id);save();closeM();render()}
+
+/* ---------- المالية ---------- */
+function fin(){
+  const m=ui.finM,pays=db.pays.filter(p=>p.date.slice(0,7)===m),exps=db.exps.filter(p=>p.date.slice(0,7)===m);
+  const inc=pays.reduce((a,p)=>a+num(p.amount),0),exp=exps.reduce((a,p)=>a+num(p.amount),0);
+  const owing=db.students.map(s=>({s,d:fee(s)-paidIn(s.id,m)})).filter(x=>x.d>0);
+  const totalOwed=owing.reduce((a,x)=>a+x.d,0);
+  return `<label>الشهر</label><input type="month" value="${m}" onchange="ui.finM=this.value||today().slice(0,7);render()">
+  <div class="grid"><div class="stat"><b style="color:var(--g)">${fmt(inc)}</b><small>الإيرادات</small></div><div class="stat"><b style="color:var(--r)">${fmt(exp)}</b><small>المصروفات</small></div>
+  <div class="stat"><b>${fmt(inc-exp)}</b><small>الصافي</small></div><div class="stat"><b style="color:var(--o)">${fmt(totalOwed)}</b><small>لسه متبقي</small></div></div>
+  <div class="grid" style="margin:10px 0"><button class="btn" onclick="payForm()">+ دفعة طالب</button><button class="btn sec" onclick="expForm()">+ مصروف</button></div>
+  <div class="card"><h2>لم يسددوا (${owing.length})</h2>${owing.length?owing.map(x=>{const l=wa(x.s.parent||x.s.phone,`السلام عليكم، تذكير بباقي اشتراك ${x.s.name} عن شهر ${m}: ${x.d} جنيه. ${db.center}`);
+  return `<div class="row" style="margin-bottom:8px"><div><b>${esc(x.s.name)}</b><div class="muted">${esc(gname(x.s.gid))} • باقي ${fmt(x.d)}</div></div><div><button class="btn sm" onclick="payForm('${x.s.id}',${x.d})">سدّد</button> ${l?`<a href="${l}" target="_blank"><button class="btn sec sm">📲</button></a>`:''}</div></div>`}).join(''):'<div class="muted">الكل مسدد ✅</div>'}</div>
+  <div class="card"><h2>المدفوعات</h2>${pays.length?pays.sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<div class="row" style="margin-bottom:6px"><span>${esc(S(p.sid)?S(p.sid).name:'(محذوف)')} <span class="muted">${esc(p.date)}</span></span><span><b>${fmt(num(p.amount))}</b> <button class="btn red sm" onclick="delPay('pays','${p.id}')">✕</button></span></div>`).join(''):'<div class="muted">لا يوجد</div>'}</div>
+  <div class="card"><h2>المصروفات</h2>${exps.length?exps.map(p=>`<div class="row" style="margin-bottom:6px"><span>${esc(p.title)} <span class="muted">${esc(p.date)}</span></span><span><b>${fmt(num(p.amount))}</b> <button class="btn red sm" onclick="delPay('exps','${p.id}')">✕</button></span></div>`).join(''):'<div class="muted">لا يوجد</div>'}</div>`;
+}
+function payForm(sid,amt){
+  if(!db.students.length){alert('أضف طلاب الأول');return}
+  modal(`<h2>دفعة طالب</h2><label>الطالب</label><select id="f1">${db.students.map(s=>`<option value="${s.id}" ${s.id===sid?'selected':''}>${esc(s.name)} - ${esc(gname(s.gid))}</option>`).join('')}</select>
+  <label>المبلغ</label><input id="f2" type="number" inputmode="decimal" value="${amt||''}"><label>التاريخ</label><input id="f3" type="date" value="${ui.finM===today().slice(0,7)?today():ui.finM+'-01'}">
+  <div class="row"><button class="btn" onclick="savePay()">حفظ</button><button class="btn sec" onclick="closeM()">إلغاء</button></div>`);
+}
+function savePay(){const o={id:uid(),sid:val('f1'),amount:val('f2'),date:val('f3')||today()};if(num(o.amount)<=0)return alert('اكتب المبلغ');db.pays.push(o);save();closeM();render()}
+function expForm(){
+  modal(`<h2>مصروف</h2><label>البيان</label><input id="f1" placeholder="إيجار / كهرباء / مرتب / طباعة"><label>المبلغ</label><input id="f2" type="number" inputmode="decimal">
+  <label>التاريخ</label><input id="f3" type="date" value="${ui.finM===today().slice(0,7)?today():ui.finM+'-01'}"><div class="row"><button class="btn" onclick="saveExp()">حفظ</button><button class="btn sec" onclick="closeM()">إلغاء</button></div>`);
+}
+function saveExp(){const o={id:uid(),title:val('f1'),amount:val('f2'),date:val('f3')||today()};if(!o.title||num(o.amount)<=0)return alert('اكتب البيان والمبلغ');db.exps.push(o);save();closeM();render()}
+function delPay(w,id){if(!confirm('حذف؟'))return;db[w]=db[w].filter(p=>p.id!==id);save();render()}
+
+/* ---------- الإعدادات ونسخ احتياطي ---------- */
+function settings(){
+  modal(`<h2>الإعدادات</h2><label>اسم السنتر (يظهر في الرسائل)</label><input id="f1" value="${esc(db.center)}">
+  <button class="btn full" onclick="db.center=val('f1')||'السنتر';save();closeM();render()">حفظ الاسم</button>
+  <h2 style="margin-top:16px">نسخة احتياطية</h2><p class="muted">البيانات محفوظة على موبايلك فقط. خد نسخة احتياطية كل فترة عشان لو مسحت بيانات المتصفح.</p>
+  <button class="btn sec full" onclick="backup()">⬇️ حفظ / مشاركة نسخة احتياطية</button><div style="height:8px"></div>
+  <label>استرجاع من نسخة</label><input type="file" accept=".json,application/json,text/plain" onchange="restore(this.files[0])">
+  <div style="height:8px"></div><button class="btn red full" onclick="wipe()">مسح كل البيانات</button><div style="height:8px"></div><button class="btn sec full" onclick="closeM()">إغلاق</button>`);
+}
+async function backup(){
+  const name='center-backup-'+today()+'.json',txt=JSON.stringify(db);
+  try{const f=new File([txt],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const b=new Blob([txt],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+function restore(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.groups||!d.students)throw 0;if(!confirm('هيستبدل البيانات الحالية. متأكد؟'))return;db=Object.assign(blank(),d);save();closeM();render()}catch(e){alert('الملف غير صالح')}};r.readAsText(f)}
+function wipe(){if(confirm('مسح كل البيانات نهائياً؟')&&confirm('متأكد؟ مفيش رجوع')){db=blank();save();closeM();render()}}
+render();
+</script>
+</body>
+</html>
